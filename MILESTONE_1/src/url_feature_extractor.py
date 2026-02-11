@@ -86,7 +86,7 @@ def predict_url(url):
 
     prediction = model.predict(df)[0]
 
-    return "🚨 Phishing Website" if prediction == 1 else "✅ Legitimate Website"
+    return "Phishing Website" if prediction == 1 else "Legitimate Website"
 
 
 # -----------------------------
