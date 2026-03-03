@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+MILESTONE_2/phishing_detection/venv/
+
+# Database
+*.db
+
+# Model files
+*.pkl
+
+# VS Code
+.vscode/

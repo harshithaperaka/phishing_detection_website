@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PhishGuard AI | Real-Time Phishing Detection</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#0b1120;
+    color:white;
+}
+
+/* ================= AUTH PAGE ================= */
+
+.auth-container{
+    display:flex;
+    height:100vh;
+}
+
+.auth-left{
+    flex:1;
+    background:linear-gradient(135deg,#0b1120,#1e3a8a);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:80px;
+}
+
+.auth-left h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.auth-left span{
+    color:#38bdf8;
+}
+
+.auth-right{
+    width:420px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f172a;
+}
+
+.auth-card{
+    width:320px;
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:12px;
+}
+
+.auth-card input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    background:#111827;
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:8px;
+    color:white;
+}
+
+.auth-card button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#38bdf8;
+    color:#0b1120;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.auth-card button:hover{
+    background:#0ea5e9;
+}
+
+/* ================= APP LAYOUT ================= */
+
+.app{
+    display:none;
+}
+
+.sidebar{
+    width:220px;
+    height:100vh;
+    background:#0f172a;
+    position:fixed;
+    padding:20px;
+}
+
+.sidebar h2{
+    margin-bottom:30px;
+}
+
+.ai-accent{
+    color:#38bdf8;
+}
+
+.sidebar div{
+    margin:20px 0;
+    cursor:pointer;
+    opacity:0.7;
+}
+
+.sidebar div:hover{
+    opacity:1;
+    color:#38bdf8;
+}
+
+.main{
+    margin-left:220px;
+    padding:40px;
+}
+
+/* ================= DASHBOARD ================= */
+
+.cards{
+    display:flex;
+    gap:20px;
+}
+
+.card{
+    flex:1;
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:10px;
+}
+
+.card h2{
+    color:#38bdf8;
+    margin:0;
+}
+
+/* ================= DONUT ================= */
+
+#donut{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.donut-inner{
+    width:100px;
+    height:100px;
+    background:#0b1120;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+}
+
+/* ================= SCAN ================= */
+
+.scan-box{
+    margin-top:40px;
+}
+
+.scan-box input{
+    width:70%;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+}
+
+.scan-box button{
+    padding:12px 20px;
+    border:none;
+    background:#38bdf8;
+    font-weight:bold;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.scan-box button:hover{
+    background:#0ea5e9;
+}
+
+.result{
+    margin-top:15px;
+    padding:12px;
+    border-radius:8px;
+    background:rgba(255,255,255,0.05);
+}
+
+/* ================= TABLE ================= */
+
+table{
+    width:100%;
+    margin-top:30px;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:10px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= AUTH PAGE ================= -->
+
+<div id="authPage" class="auth-container">
+
+<div class="auth-left">
+    <h1>AI-Powered <span>Phishing Detection</span> & Classification</h1>
+    <p>Secure browsing with intelligent real-time URL analysis.</p>
+</div>
+
+<div class="auth-right">
+    <div class="auth-card" id="authCard">
+        <h2>Create Account</h2>
+        <input id="regUsername" placeholder="Username">
+        <input id="regEmail" placeholder="Email">
+        <input id="regPassword" type="password" placeholder="Password">
+        <button onclick="register()">Sign Up</button>
+        <p style="font-size:14px;margin-top:10px;">
+            Already have account?
+            <span style="color:#38bdf8;cursor:pointer;" onclick="showLogin()">Login</span>
+        </p>
+    </div>
+</div>
+
+</div>
+
+<!-- ================= APP ================= -->
+
+<div id="appPage" class="app">
+
+<div class="sidebar">
+    <h2>PhishGuard <span class="ai-accent">AI</span></h2>
+    <div onclick="showDashboard()">Dashboard</div>
+    <div onclick="showHistory()">History</div>
+    <div onclick="logout()">Logout</div>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+<h1>Security Dashboard</h1>
+
+<div class="cards">
+    <div class="card">
+        <h2 id="totalScans">0</h2>
+        <p>Total Scans</p>
+    </div>
+    <div class="card">
+        <h2 id="phishCount">0</h2>
+        <p>Phishing Detected</p>
+    </div>
+    <div class="card">
+        <h2 id="safeCount">0</h2>
+        <p>Safe URLs</p>
+    </div>
+</div>
+
+<!-- Classification Split -->
+<div style="margin-top:40px;">
+    <h2>Classification Split</h2>
+
+    <div style="display:flex;align-items:center;gap:40px;margin-top:20px;">
+
+        <div id="donut">
+            <div class="donut-inner">
+                <span id="splitPercent">0%</span>
+            </div>
+        </div>
+
+        <div>
+            <p style="color:#ef4444;">● Phishing: <span id="phishPercent">0%</span></p>
+            <p style="color:#22c55e;">● Safe: <span id="safePercent">0%</span></p>
+        </div>
+
+    </div>
+</div>
+
+<div class="scan-box">
+    <input id="urlInput" placeholder="Enter URL to scan...">
+    <button onclick="scan()">Scan</button>
+    <div id="resultBox"></div>
+</div>
+
+</div>
+
+<!-- HISTORY -->
+<div id="historyPage" style="display:none;">
+    <h1>Scan History</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>URL</th>
+                <th>Result</th>
+                <th>Confidence</th>
+            </tr>
+        </thead>
+        <tbody id="historyTable"></tbody>
+    </table>
+</div>
+
+</div>
+</div>
+
+<script>
+const API="http://127.0.0.1:8002";
+
+/* ================= AUTH ================= */
+
+function showLogin(){
+document.getElementById("authCard").innerHTML=`
+<h2>Login</h2>
+<input id="loginEmail" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="login()">Login</button>`;
+}
+
+function register(){
+fetch(API+"/register",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+username: document.getElementById("regUsername").value,
+email: document.getElementById("regEmail").value,
+password: document.getElementById("regPassword").value
+})
+})
+.then(res=>{
+if(!res.ok){ alert("Registration failed"); return; }
+return res.json();
+})
+.then(()=>showLogin());
+}
+
+function login(){
+fetch(API+"/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+email: document.getElementById("loginEmail").value,
+password: document.getElementById("loginPassword").value
+})
+})
+.then(res=>{
+if(!res.ok){ alert("Login failed"); return; }
+return res.json();
+})
+.then(data=>{
+localStorage.setItem("token",data.access_token);
+authPage.style.display="none";
+appPage.style.display="block";
+loadHistory();
+});
+}
+
+/* ================= SCAN ================= */
+
+function scan(){
+fetch(API+"/predict",{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+localStorage.getItem("token")
+},
+body:JSON.stringify({url:urlInput.value})
+})
+.then(res=>res.json())
+.then(data=>{
+console.log("Predict Response:", data);  // 👈 VERY IMPORTANT
+resultBox.innerHTML = data.prediction + " • Confidence " + data.confidence_percent;
+resultBox.className="result";
+loadHistory();
+});
+}
+
+/* ================= HISTORY + DONUT ================= */
+
+function loadHistory(){
+fetch(API+"/history",{
+headers:{"Authorization":"Bearer "+localStorage.getItem("token")}
+})
+.then(res=>res.json())
+.then(data=>{
+let ph=0,sf=0;
+historyTable.innerHTML="";
+data.forEach(item=>{
+if(item.prediction==="Phishing")ph++;else sf++;
+historyTable.innerHTML+=`
+<tr>
+<td>${item.checked_at}</td>
+<td>${item.url}</td>
+<td>${item.prediction}</td>
+<td>${item.confidence_percent||""}</td>
+</tr>`;
+});
+
+totalScans.innerText=data.length;
+phishCount.innerText=ph;
+safeCount.innerText=sf;
+
+let total=data.length||1;
+let phPercent=((ph/total)*100).toFixed(0);
+let safePercentValue=((sf/total)*100).toFixed(0);
+
+phishPercent.innerText=phPercent+"%";
+safePercent.innerText=safePercentValue+"%";
+splitPercent.innerText=phPercent+"%";
+
+document.getElementById("donut").style.background=
+`conic-gradient(#ef4444 0% ${phPercent}%, #22c55e ${phPercent}% 100%)`;
+});
+}
+
+/* ================= NAVIGATION ================= */
+
+function showDashboard(){
+dashboard.style.display="block";
+historyPage.style.display="none";
+}
+
+function showHistory(){
+dashboard.style.display="none";
+historyPage.style.display="block";
+}
+
+function logout(){
+localStorage.removeItem("token");
+location.reload();
+}
+</script>
+
+</body>
+</html>
