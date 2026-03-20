@@ -1,326 +1,833 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>PhishGuard AI | Real-Time Phishing Detection</title>
-
+<title>PhishGuard AI</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
+
 body{
-    margin:0;
-    font-family:'Segoe UI',sans-serif;
-    background:#0b1120;
-    color:white;
+margin:0;
+font-family:Segoe UI;
+background:#0b1120;
+color:white;
+scroll-behavior:smooth;
 }
 
-/* ================= AUTH PAGE ================= */
+/* HERO */
+
+.hero{
+background:linear-gradient(135deg,#0b1120,#1e3a8a);
+text-align:center;
+padding:120px 20px;
+}
+
+.hero h1{
+font-size:56px;
+}
+
+.hero span{
+color:#38bdf8;
+}
+
+.hero p{
+width:650px;
+margin:auto;
+opacity:.85;
+}
+
+.hero button{
+margin-top:30px;
+padding:15px 30px;
+background:#38bdf8;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+font-size:16px;
+}
+
+/* FEATURES */
+
+.features{
+padding:80px;
+text-align:center;
+}
+
+.feature-grid{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.feature-card{
+background:linear-gradient(145deg,#111827,#1e293b);
+padding:30px;
+border-radius:14px;
+width:260px;
+transition:.35s;
+box-shadow:0 8px 25px rgba(0,0,0,0.35);
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+box-shadow:0 12px 40px rgba(0,0,0,0.5);
+}
+
+.feature-icon{
+font-size:40px;
+margin-bottom:15px;
+}
+
+/* HOW */
+
+.how{
+padding:80px;
+text-align:center;
+}
+
+.steps{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.step{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:12px;
+width:220px;
+}
+
+/* HOW TO USE */
+
+.usage{
+padding:80px;
+text-align:center;
+}
+
+.usage-steps{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+}
+
+.usage-card{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:12px;
+width:240px;
+}
+
+/* CTA */
+
+.cta{
+padding:80px;
+text-align:center;
+background:#1e293b;
+}
+
+/* AUTH */
 
 .auth-container{
-    display:flex;
-    height:100vh;
-}
-
-.auth-left{
-    flex:1;
-    background:linear-gradient(135deg,#0b1120,#1e3a8a);
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    padding:80px;
-}
-
-.auth-left h1{
-    font-size:42px;
-    margin-bottom:15px;
-}
-
-.auth-left span{
-    color:#38bdf8;
-}
-
-.auth-right{
-    width:420px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#0f172a;
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+background:#0f172a;
 }
 
 .auth-card{
-    width:320px;
-    background:rgba(255,255,255,0.05);
-    padding:30px;
-    border-radius:12px;
+width:340px;
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:12px;
 }
 
 .auth-card input{
-    width:100%;
-    padding:12px;
-    margin:10px 0;
-    background:#111827;
-    border:1px solid rgba(255,255,255,0.1);
-    border-radius:8px;
-    color:white;
+width:100%;
+padding:12px;
+margin:10px 0;
+background:#111827;
+border:1px solid rgba(255,255,255,0.1);
+border-radius:8px;
+color:white;
 }
 
 .auth-card button{
-    width:100%;
-    padding:12px;
-    border:none;
-    background:#38bdf8;
-    color:#0b1120;
-    font-weight:bold;
-    border-radius:8px;
-    cursor:pointer;
+width:100%;
+padding:12px;
+background:#38bdf8;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
 }
 
-.auth-card button:hover{
-    background:#0ea5e9;
-}
-
-/* ================= APP LAYOUT ================= */
+/* DASHBOARD */
 
 .app{
-    display:none;
+display:none;
+}
+
+.section-title{
+color:#38bdf8;
+font-size:36px;
+margin-bottom:20px;
 }
 
 .sidebar{
-    width:220px;
-    height:100vh;
-    background:#0f172a;
-    position:fixed;
-    padding:20px;
-}
-
-.sidebar h2{
-    margin-bottom:30px;
-}
-
-.ai-accent{
-    color:#38bdf8;
+width:220px;
+height:100vh;
+background:#0f172a;
+position:fixed;
+padding:20px;
 }
 
 .sidebar div{
-    margin:20px 0;
-    cursor:pointer;
-    opacity:0.7;
-}
-
-.sidebar div:hover{
-    opacity:1;
-    color:#38bdf8;
+margin:20px 0;
+cursor:pointer;
 }
 
 .main{
-    margin-left:220px;
-    padding:40px;
+margin-left:220px;
+padding:40px;
 }
 
-/* ================= DASHBOARD ================= */
-
 .cards{
-    display:flex;
-    gap:20px;
+display:flex;
+gap:20px;
 }
 
 .card{
-    flex:1;
-    background:rgba(255,255,255,0.05);
-    padding:20px;
-    border-radius:10px;
+flex:1;
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:10px;
 }
-
-.card h2{
-    color:#38bdf8;
-    margin:0;
-}
-
-/* ================= DONUT ================= */
-
-#donut{
-    width:150px;
-    height:150px;
-    border-radius:50%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-
-.donut-inner{
-    width:100px;
-    height:100px;
-    background:#0b1120;
-    border-radius:50%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-weight:bold;
-}
-
-/* ================= SCAN ================= */
 
 .scan-box{
-    margin-top:40px;
+margin-top:40px;
 }
 
 .scan-box input{
-    width:70%;
-    padding:12px;
-    border-radius:8px;
-    border:none;
+width:70%;
+padding:12px;
+border-radius:8px;
+border:none;
 }
 
 .scan-box button{
-    padding:12px 20px;
-    border:none;
-    background:#38bdf8;
-    font-weight:bold;
-    border-radius:8px;
-    cursor:pointer;
-}
-
-.scan-box button:hover{
-    background:#0ea5e9;
+padding:12px 20px;
+background:#38bdf8;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
 }
 
 .result{
-    margin-top:15px;
-    padding:12px;
-    border-radius:8px;
-    background:rgba(255,255,255,0.05);
+margin-top:20px;
+padding:18px;
+background:rgba(255,255,255,0.05);
+border-radius:10px;
+text-align:center;
+width:400px;
+margin-left:auto;
+margin-right:auto;
+font-size:18px;
+}
+/* AI SCANNING ANIMATION */
+
+.scanner{
+margin-top:15px;
+display:none;
 }
 
-/* ================= TABLE ================= */
+.scan-bar{
+width:100%;
+height:6px;
+background:#1e293b;
+border-radius:10px;
+overflow:hidden;
+}
+
+.scan-progress{
+height:100%;
+width:0%;
+background:#38bdf8;
+animation:scanAnim 1.5s linear infinite;
+}
+
+@keyframes scanAnim{
+0%{width:0%}
+50%{width:80%}
+100%{width:100%}
+}
+
+.scan-text{
+margin-top:8px;
+font-size:14px;
+color:#38bdf8;
+}
+
+/* HISTORY */
 
 table{
-    width:100%;
-    margin-top:30px;
-    border-collapse:collapse;
+width:100%;
+margin-top:30px;
+border-collapse:collapse;
 }
 
 th,td{
-    padding:10px;
-    border-bottom:1px solid rgba(255,255,255,0.1);
+text-align:left;
+padding:10px;
+border-bottom:1px solid rgba(255,255,255,0.1);
 }
+
+/* CHATBOT */
+
+#chatIcon{
+position:fixed;
+bottom:25px;
+right:25px;
+width:55px;
+height:55px;
+background:#38bdf8;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+cursor:pointer;
+}
+
+#chatWindow{
+position:fixed;
+bottom:90px;
+right:25px;
+width:300px;
+height:350px;
+background:#0f172a;
+border-radius:12px;
+display:none;
+flex-direction:column;
+}
+
+.chatHeader{
+padding:10px;
+background:#1e293b;
+display:flex;
+justify-content:space-between;
+}
+
+#chatMessages{
+flex:1;
+padding:10px;
+overflow-y:auto;
+}
+
+.chatInputArea{
+display:flex;
+padding:10px;
+}
+
+.chatInputArea input{
+flex:1;
+padding:6px;
+background:#111827;
+border:none;
+color:white;
+}
+
+.chatInputArea button{
+background:#38bdf8;
+border:none;
+padding:6px 10px;
+cursor:pointer;
+}
+/* RESULT CARD */
+
+.result-card{
+margin-top:20px;
+padding:18px;
+border-radius:10px;
+background:rgba(255,255,255,0.05);
+font-size:16px;
+}
+
+.safe{
+border-left:6px solid #22c55e;
+}
+
+.phishing{
+border-left:6px solid #ef4444;
+}
+
+.threat-feed{
+margin-top:40px;
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:10px;
+}
+
+.safe-status{
+color:#22c55e;
+font-weight:bold;
+}
+
+.phish-status{
+color:#ef4444;
+font-weight:bold;
+}
+
+.risk-bar{
+width:200px;
+height:12px;
+background:#1e293b;
+border-radius:10px;
+margin-top:10px;
+}
+
+#riskFill{
+height:12px;
+width:0%;
+background:#ef4444;
+border-radius:10px;
+transition:width 0.4s ease;
+}
+
+.safe-status{
+color:#22c55e;
+background:rgba(34,197,94,0.1);
+padding:4px 8px;
+border-radius:6px;
+}
+
+.phish-status{
+color:#ef4444;
+background:rgba(239,68,68,0.1);
+padding:4px 8px;
+border-radius:6px;
+}
+
+#threatLevelBox{
+margin-top:10px;
+padding:12px;
+font-weight:bold;
+border-radius:8px;
+background:#22c55e;
+text-align:center;
+}
+#chatIcon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #38bdf8;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 999;
+}
+
+#chatContainer {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 350px;
+    height: 450px;
+    display: none;
+    z-index: 999;
+}
+
+#chatFrame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 10px;
+}
+
+
 </style>
 </head>
 
 <body>
 
-<!-- ================= AUTH PAGE ================= -->
+<!-- LANDING -->
+
+<div id="landingPage">
+
+<section class="hero">
+
+<h1>PhishGuard <span>AI</span></h1>
+
+<p>
+AI-powered phishing detection system that analyzes suspicious URLs using machine learning to protect users from malicious websites.
+</p>
+
+<button onclick="showAuth()">Get Started</button>
+
+</section>
+<section class="features">
+
+<h2 class="section-title">Key Features</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<div class="feature-icon">🛡️</div>
+<h3>Real-Time Protection</h3>
+<p>Detect phishing websites instantly before users interact with malicious pages.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">🧠</div>
+<h3>AI-Based Detection</h3>
+<p>Our XGBoost machine learning model analyzes URL patterns and phishing indicators.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">📊</div>
+<h3>Security Dashboard</h3>
+<p>View scan history, phishing statistics, and threat activity in one dashboard.</p>
+</div>
+
+<div class="feature-card">
+<div class="feature-icon">🤖</div>
+<h3>AI Assistant</h3>
+<p>Built-in chatbot helps users understand phishing threats and security practices.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="how">
+
+<h2 class="section-title">How It Works</h2>
+
+<div class="steps">
+
+<div class="step">
+<h3>1️⃣ Enter URL</h3>
+<p>Paste any suspicious website URL into the scanner.</p>
+</div>
+
+<div class="step">
+<h3>2️⃣ AI Feature Extraction</h3>
+<p>The system extracts phishing indicators like domain length, HTTPS usage, and suspicious patterns.</p>
+</div>
+
+<div class="step">
+<h3>3️⃣ Machine Learning Prediction</h3>
+<p>The trained XGBoost model analyzes the features and predicts whether the site is phishing or legitimate.</p>
+</div>
+
+<div class="step">
+<h3>4️⃣ Security Result</h3>
+<p>Users receive the prediction with a confidence score and can review scan history.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="usage">
+
+<h2 class="section-title">How To Use PhishGuard</h2>
+
+<div class="usage-steps">
+
+<div class="usage-card">
+<h3>📝 Step 1</h3>
+<p>Create an account to access the phishing detection dashboard.</p>
+</div>
+
+<div class="usage-card">
+<h3>🔐 Step 2</h3>
+<p>Login securely using your credentials.</p>
+</div>
+
+<div class="usage-card">
+<h3>🔎 Step 3</h3>
+<p>Enter a suspicious website URL into the scanner.</p>
+</div>
+
+<div class="usage-card">
+<h3>📊 Step 4</h3>
+<p>The AI model analyzes the URL and predicts phishing or legitimate.</p>
+</div>
+
+<div class="usage-card">
+<h3>📜 Step 5</h3>
+<p>Check scan history and threat activity in the dashboard.</p>
+</div>
+
+<div class="usage-card">
+<h3>🤖 Step 6</h3>
+<p>Use the AI assistant to understand phishing risks.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Remaining landing sections unchanged -->
+
+</div>
+
+<!-- AUTH -->
 
 <div id="authPage" class="auth-container">
 
-<div class="auth-left">
-    <h1>AI-Powered <span>Phishing Detection</span> & Classification</h1>
-    <p>Secure browsing with intelligent real-time URL analysis.</p>
-</div>
+<div class="auth-card" id="authCard">
 
-<div class="auth-right">
-    <div class="auth-card" id="authCard">
-        <h2>Create Account</h2>
-        <input id="regUsername" placeholder="Username">
-        <input id="regEmail" placeholder="Email">
-        <input id="regPassword" type="password" placeholder="Password">
-        <button onclick="register()">Sign Up</button>
-        <p style="font-size:14px;margin-top:10px;">
-            Already have account?
-            <span style="color:#38bdf8;cursor:pointer;" onclick="showLogin()">Login</span>
-        </p>
-    </div>
-</div>
+<h2>Create Account</h2>
+
+<input id="regUsername" placeholder="Username">
+<input id="regEmail" placeholder="Email">
+<input id="regPassword" type="password" placeholder="Password">
+
+<button onclick="register()">Register</button>
+
+<p>
+Already have account?
+<span onclick="showLogin()" style="color:#38bdf8;cursor:pointer">Login</span>
+</p>
 
 </div>
 
-<!-- ================= APP ================= -->
+</div>
+
+<!-- DASHBOARD -->
 
 <div id="appPage" class="app">
 
 <div class="sidebar">
-    <h2>PhishGuard <span class="ai-accent">AI</span></h2>
-    <div onclick="showDashboard()">Dashboard</div>
-    <div onclick="showHistory()">History</div>
-    <div onclick="logout()">Logout</div>
+
+<h2>PhishGuard AI</h2>
+
+<div onclick="showDashboard()">Dashboard</div>
+<div onclick="showHistory()">History</div>
+<div onclick="logout()">Logout</div>
+
 </div>
 
 <div class="main">
 
-<!-- DASHBOARD -->
 <div id="dashboard">
 
 <h1>Security Dashboard</h1>
 
 <div class="cards">
-    <div class="card">
-        <h2 id="totalScans">0</h2>
-        <p>Total Scans</p>
-    </div>
-    <div class="card">
-        <h2 id="phishCount">0</h2>
-        <p>Phishing Detected</p>
-    </div>
-    <div class="card">
-        <h2 id="safeCount">0</h2>
-        <p>Safe URLs</p>
-    </div>
+
+<div class="card">
+<h2 id="totalScans">0</h2>
+<p>Total Scans</p>
 </div>
 
-<!-- Classification Split -->
-<div style="margin-top:40px;">
-    <h2>Classification Split</h2>
+<div class="card">
+<h2 id="phishCount">0</h2>
+<p>Phishing</p>
+</div>
 
-    <div style="display:flex;align-items:center;gap:40px;margin-top:20px;">
+<div class="card">
+<h2 id="safeCount">0</h2>
+<p>Safe</p>
+</div>
 
-        <div id="donut">
-            <div class="donut-inner">
-                <span id="splitPercent">0%</span>
-            </div>
-        </div>
+</div>
 
-        <div>
-            <p style="color:#ef4444;">● Phishing: <span id="phishPercent">0%</span></p>
-            <p style="color:#22c55e;">● Safe: <span id="safePercent">0%</span></p>
-        </div>
+<div style="
+display:flex;
+justify-content:center;
+align-items:flex-start;
+gap:60px;
+margin-top:40px;
+text-align:center;
+">
 
-    </div>
+<!-- PIE CHART -->
+
+<div style="width:220px">
+
+<h3 style="color:#38bdf8">Threat Detection</h3>
+
+<canvas id="threatChart" width="200" height="200"></canvas>
+</div>
+
+<!-- AI RISK SCORE -->
+
+<div style="width:220px">
+
+<h3 style="color:#38bdf8">AI Risk Score</h3>
+
+<div class="risk-bar">
+<div id="riskFill"></div>
+</div>
+
+<p id="riskText">0%</p>
+
+</div>
+
+<div style="width:200px;text-align:center">
+
+<h3 style="color:#38bdf8">System Threat Level</h3>
+
+<div id="threatLevelBox">LOW</div>
+
+</div>
+
 </div>
 
 <div class="scan-box">
-    <input id="urlInput" placeholder="Enter URL to scan...">
-    <button onclick="scan()">Scan</button>
-    <div id="resultBox"></div>
+
+<input id="urlInput" placeholder="Enter URL">
+
+<button onclick="scan()">Scan</button>
+
+<div class="scanner" id="scanner">
+<div class="scan-bar">
+<div class="scan-progress"></div>
 </div>
+<div class="scan-text">AI analyzing URL...</div>
+</div>
+
+
+<div id="resultBox" class="result-card"></div>
+
+<div style="display:flex; gap:30px; margin-top:40px;">
+
+<!-- URL FEATURE ANALYSIS -->
+
+<div style="flex:1">
+
+<h3 style="color:#38bdf8">URL Feature Analysis</h3>
+
+<p id="featureLength"></p>
+<p id="featureHttps"></p>
+<p id="featureSubdomain"></p>
 
 </div>
 
-<!-- HISTORY -->
-<div id="historyPage" style="display:none;">
-    <h1>Scan History</h1>
-    <table>
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th>URL</th>
-                <th>Result</th>
-                <th>Confidence</th>
-            </tr>
-        </thead>
-        <tbody id="historyTable"></tbody>
-    </table>
+
+<!-- SUSPICIOUS INDICATORS -->
+
+<div style="flex:1">
+
+<h3 style="color:#38bdf8">Suspicious Indicators</h3>
+
+<ul id="suspiciousIndicators"></ul>
+
 </div>
 
 </div>
+
+<div class="threat-feed">
+
+<h3 style="color:#38bdf8">Live Threat Activity</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>URL</th>
+<th>Time</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="activityTable"></tbody>
+
+</table>
+
 </div>
+
+
+
+</div>
+
+</div>
+
+<div id="historyPage" style="display:none">
+
+<h1>Scan History</h1>
+
+<table>
+
+<thead>
+<tr>
+<th>Date</th>
+<th>URL</th>
+<th>Prediction</th>
+<th>Confidence</th>
+</tr>
+</thead>
+
+<tbody id="historyTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+<div id="chatContainer">
+    <iframe src="http://127.0.0.1:8001" id="chatFrame"></iframe>
+</div>
+
+<div id="chatIcon" onclick="toggleChat()">💬</div>
+
+
 
 <script>
-const API="http://127.0.0.1:8002";
+let chart;
+const API="http://127.0.0.1:8000";
 
-/* ================= AUTH ================= */
+const landingPage=document.getElementById("landingPage");
+const authPage=document.getElementById("authPage");
+const appPage=document.getElementById("appPage");
+const dashboard=document.getElementById("dashboard");
+const historyPage=document.getElementById("historyPage");
+
+function showAuth(){
+landingPage.style.display="none";
+authPage.style.display="flex";
+}
+
+function initChart(){
+
+const canvas = document.getElementById("threatChart");
+
+if(!canvas) return;
+
+const ctx = canvas.getContext("2d");
+
+chart = new Chart(ctx, {
+type: "pie",
+data: {
+labels: ["Phishing", "Safe"],
+datasets: [{
+data: [0, 0]
+}]
+}
+});
+
+}
 
 function showLogin(){
-document.getElementById("authCard").innerHTML=`
+authCard.innerHTML=`
 <h2>Login</h2>
 <input id="loginEmail" placeholder="Email">
 <input id="loginPassword" type="password" placeholder="Password">
-<button onclick="login()">Login</button>`;
+<button onclick="login()">Login</button>
+`;
 }
 
 function register(){
@@ -328,16 +835,16 @@ fetch(API+"/register",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({
-username: document.getElementById("regUsername").value,
-email: document.getElementById("regEmail").value,
-password: document.getElementById("regPassword").value
+username:regUsername.value,
+email:regEmail.value,
+password:regPassword.value
 })
 })
-.then(res=>{
-if(!res.ok){ alert("Registration failed"); return; }
-return res.json();
-})
-.then(()=>showLogin());
+.then(res=>res.json())
+.then(()=>{
+alert("Registration successful");
+showLogin();
+});
 }
 
 function login(){
@@ -345,14 +852,11 @@ fetch(API+"/login",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({
-email: document.getElementById("loginEmail").value,
-password: document.getElementById("loginPassword").value
+email:loginEmail.value,
+password:loginPassword.value
 })
 })
-.then(res=>{
-if(!res.ok){ alert("Login failed"); return; }
-return res.json();
-})
+.then(res=>res.json())
 .then(data=>{
 localStorage.setItem("token",data.access_token);
 authPage.style.display="none";
@@ -361,65 +865,212 @@ loadHistory();
 });
 }
 
-/* ================= SCAN ================= */
-
 function scan(){
+
+/* show scanning animation */
+
+resultBox.className="result";
+resultBox.innerHTML="🔎 AI scanning URL...";
+
 fetch(API+"/predict",{
+
 method:"POST",
+
 headers:{
 "Content-Type":"application/json",
 "Authorization":"Bearer "+localStorage.getItem("token")
 },
+
 body:JSON.stringify({url:urlInput.value})
+
 })
+
 .then(res=>res.json())
+
 .then(data=>{
-console.log("Predict Response:", data);  // 👈 VERY IMPORTANT
-resultBox.innerHTML = data.prediction + " • Confidence " + data.confidence_percent;
-resultBox.className="result";
-loadHistory();
-});
+
+/* final result */
+
+console.log(data.features)
+if(data.prediction==="Phishing"){
+
+resultBox.className="result phishing";
+
+resultBox.innerHTML=
+`⚠ Phishing Website<br>
+Confidence: ${data.confidence_percent}`;
+
+}
+else{
+
+resultBox.className="result safe";
+
+resultBox.innerHTML=
+`✔ Legitimate Website<br>
+Confidence: ${data.confidence_percent}`;
+
 }
 
-/* ================= HISTORY + DONUT ================= */
+/* AI Risk Meter */
+
+let risk=parseFloat(data.confidence_percent);
+
+document.getElementById("riskFill").style.width=risk+"%";
+document.getElementById("riskText").innerText=risk+"%";
+
+/* URL FEATURE ANALYSIS */
+
+document.getElementById("featureLength").innerHTML =
+"URL Length : " + data.features.length_url;
+
+document.getElementById("featureHttps").innerHTML =
+"IP Address Used : " + (data.features.ip == 1 ? "⚠ Yes (Suspicious)" : "✔ No");
+
+document.getElementById("featureSubdomain").innerHTML =
+"Number of Dots (Subdomains) : " + data.features.nb_dots;
+
+
+/* Suspicious Indicators */
+
+let indicators=[];
+
+if(data.features.length_url > 60){
+indicators.push("⚠ URL length is unusually long");
+}
+
+if(data.features.nb_dots > 3){
+indicators.push("⚠ Multiple subdomains detected");
+}
+
+if(data.features.nb_hyphens > 2){
+indicators.push("⚠ Too many hyphens in URL");
+}
+
+if(data.features.ip == 1){
+indicators.push("⚠ URL uses an IP address instead of a domain");
+}
+
+if(indicators.length===0){
+indicators.push("✔ No suspicious indicators detected");
+}
+
+let html="";
+indicators.forEach(i=>{
+html+=`<li>${i}</li>`;
+});
+
+document.getElementById("suspiciousIndicators").innerHTML=html;
+
+/* update dashboard */
+
+loadHistory();
+
+});
+
+}
+
 
 function loadHistory(){
+
 fetch(API+"/history",{
-headers:{"Authorization":"Bearer "+localStorage.getItem("token")}
+
+headers:{
+"Authorization":"Bearer "+localStorage.getItem("token")
+}
+
 })
+
 .then(res=>res.json())
+
 .then(data=>{
-let ph=0,sf=0;
+
+/* RESET TABLES */
+
 historyTable.innerHTML="";
+activityTable.innerHTML="";
+
+/* COUNTERS */
+
+let phishing=0;
+let safe=0;
+
+/* FULL HISTORY TABLE */
+
 data.forEach(item=>{
-if(item.prediction==="Phishing")ph++;else sf++;
+
 historyTable.innerHTML+=`
 <tr>
 <td>${item.checked_at}</td>
 <td>${item.url}</td>
-<td>${item.prediction}</td>
-<td>${item.confidence_percent||""}</td>
-</tr>`;
+<td style="color:${item.prediction==="Phishing"?"red":"lightgreen"}">
+${item.prediction}
+</td>
+<td>${item.confidence_percent}</td>
+</tr>
+`;
+
 });
 
-totalScans.innerText=data.length;
-phishCount.innerText=ph;
-safeCount.innerText=sf;
+/* LIVE ACTIVITY (LATEST 5) */
 
-let total=data.length||1;
-let phPercent=((ph/total)*100).toFixed(0);
-let safePercentValue=((sf/total)*100).toFixed(0);
+data.slice(0,5).forEach(item=>{
 
-phishPercent.innerText=phPercent+"%";
-safePercent.innerText=safePercentValue+"%";
-splitPercent.innerText=phPercent+"%";
+activityTable.innerHTML+=`
+<tr>
+<td>${item.url}</td>
+<td>${item.checked_at}</td>
+<td style="color:${item.prediction==="Phishing"?"red":"lightgreen"}">
+${item.prediction}
+</td>
+</tr>
+`;
 
-document.getElementById("donut").style.background=
-`conic-gradient(#ef4444 0% ${phPercent}%, #22c55e ${phPercent}% 100%)`;
 });
+
+/* COUNT VALUES */
+
+data.forEach(item=>{
+if(item.prediction==="Phishing") phishing++;
+else safe++;
+});
+
+/* UPDATE DASHBOARD CARDS */
+
+document.getElementById("totalScans").innerText = data.length;
+document.getElementById("phishCount").innerText = phishing;
+document.getElementById("safeCount").innerText = safe;
+
+/* UPDATE CHART */
+
+updateChart(phishing, safe);
+
+/* SYSTEM THREAT LEVEL */
+
+let threatLevel = "LOW";
+
+if(phishing > safe){
+threatLevel = "HIGH";
+}
+else if(phishing > 0){
+threatLevel = "MEDIUM";
 }
 
-/* ================= NAVIGATION ================= */
+document.getElementById("threatLevel").innerText = threatLevel;
+
+/* COLOR FOR THREAT LEVEL */
+
+document.getElementById("threatLevel").style.color =
+threatLevel==="HIGH" ? "red" :
+threatLevel==="MEDIUM" ? "orange" : "lightgreen";
+
+})
+
+.catch(err=>{
+console.log("Error loading history:", err);
+});
+
+}
+
 
 function showDashboard(){
 dashboard.style.display="block";
@@ -434,6 +1085,35 @@ historyPage.style.display="block";
 function logout(){
 localStorage.removeItem("token");
 location.reload();
+}
+
+
+
+
+
+
+
+
+function updateChart(phishing, safe){
+
+if(!chart) return;
+
+chart.data.datasets[0].data = [phishing, safe];
+chart.update();
+
+}
+window.onload = function(){
+initChart();
+};
+
+function toggleChat(){
+    let chat = document.getElementById("chatContainer");
+
+    if(chat.style.display === "none" || chat.style.display === ""){
+        chat.style.display = "block";
+    } else {
+        chat.style.display = "none";
+    }
 }
 </script>
 

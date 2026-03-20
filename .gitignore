@@ -13,4 +13,4 @@ MILESTONE_2/phishing_detection/venv/
 *.pkl
 
 # VS Code
-.vscode/
+.vscode/.env 
